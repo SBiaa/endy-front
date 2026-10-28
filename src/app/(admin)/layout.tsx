@@ -1,6 +1,6 @@
 "use client";
 
-import { LayoutDashboard, Newspaper, GraduationCap, Users, UserCog } from "lucide-react";
+import { LayoutDashboard, Newspaper, GraduationCap, Users, UserCog, UtensilsCrossed } from "lucide-react";
 import { AppShellLayout, type NavItem } from "@/components/AppShellLayout";
 
 const NAV_ITEMS: NavItem[] = [
@@ -9,6 +9,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/turmas", label: "Turmas", icon: GraduationCap },
   { href: "/alunos", label: "Alunos", icon: Users },
   { href: "/usuarios", label: "Usuários", icon: UserCog },
+  { href: "/cardapio", label: "Cardápio", icon: UtensilsCrossed },
 ];
 
 export default function AdminLayout({

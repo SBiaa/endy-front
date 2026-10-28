@@ -73,6 +73,16 @@ export interface Presenca {
   };
 }
 
+export type DiaSemana = "SEGUNDA" | "TERCA" | "QUARTA" | "QUINTA" | "SEXTA";
+
+export interface ItemCardapio {
+  id: string;
+  diaSemana: DiaSemana;
+  cafe?: string | null;
+  almoco?: string | null;
+  lanche?: string | null;
+}
+
 export interface DashboardAdmin {
   contagens: {
     turmas: number;
