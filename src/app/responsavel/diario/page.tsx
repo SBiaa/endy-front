@@ -5,6 +5,7 @@ import { ChevronDown, ChevronRight } from "lucide-react";
 import { fetchApi } from "@/lib/api";
 import { EmptyState } from "@/components/EmptyState";
 import { Spinner } from "@/components/Spinner";
+import { PageHeader } from "@/components/PageHeader";
 import { SeletorFilhos } from "@/components/SeletorFilhos";
 import { RegistroDiarioCard } from "@/components/RegistroDiarioCard";
 import { getHumorInfo, hojeISO, formatarDataLabel } from "@/lib/registroDiario";
@@ -55,7 +56,7 @@ export default function DiarioPage() {
 
   return (
     <div>
-      <h1 className={styles.title}>Diário</h1>
+      <PageHeader title="Diário" />
 
       {alunos && alunos.length > 1 && (
         <SeletorFilhos

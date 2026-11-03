@@ -1,27 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, XCircle, AlertCircle, type LucideIcon } from "lucide-react";
 import { fetchApi } from "@/lib/api";
 import { EmptyState } from "@/components/EmptyState";
 import { Spinner } from "@/components/Spinner";
+import { Card } from "@/components/Card";
+import { PageHeader } from "@/components/PageHeader";
+import { StatusChip } from "@/components/StatusChip";
 import { SeletorFilhos } from "@/components/SeletorFilhos";
 import { hojeISO, formatarDataLabel } from "@/lib/registroDiario";
-import { getStatusPresencaInfo } from "@/lib/presenca";
-import type { Aluno, Presenca, StatusPresenca } from "@/types";
+import type { Aluno, Presenca } from "@/types";
 import styles from "./presenca.module.css";
-
-const STATUS_ICONE: Record<StatusPresenca, LucideIcon> = {
-  PRESENTE: CheckCircle2,
-  AUSENTE: XCircle,
-  JUSTIFICADO: AlertCircle,
-};
-
-const STATUS_CLASSE: Record<StatusPresenca, string> = {
-  PRESENTE: "statusPresente",
-  AUSENTE: "statusAusente",
-  JUSTIFICADO: "statusJustificado",
-};
 
 export default function PresencaPage() {
   const [alunos, setAlunos] = useState<Aluno[] | null>(null);
@@ -62,7 +51,7 @@ export default function PresencaPage() {
 
   return (
     <div>
-      <h1 className={styles.title}>Presença</h1>
+      <PageHeader title="Presença" />
 
       {alunos && alunos.length > 1 && (
         <SeletorFilhos
@@ -104,24 +93,16 @@ function PresencaLinha({
   presenca: Presenca;
   destaque?: boolean;
 }) {
-  const info = getStatusPresencaInfo(presenca.status);
-  const Icone = STATUS_ICONE[presenca.status];
-
   return (
-    <div
-      className={`${styles.linha} ${styles[STATUS_CLASSE[presenca.status]]} ${
-        destaque ? styles.destaque : ""
-      }`}
-    >
+    <Card className={`${styles.linha} ${destaque ? styles.destaque : ""}`}>
       <div className={styles.linhaTopo}>
         <span className={styles.data}>{formatarDataLabel(presenca.data.slice(0, 10))}</span>
-        {destaque && <span className={styles.badgeHoje}>Hoje</span>}
-      </div>
-      <div className={styles.status}>
-        <Icone size={18} />
-        <span>{info?.label ?? presenca.status}</span>
+        <div className={styles.linhaStatus}>
+          {destaque && <span className={styles.badgeHoje}>Hoje</span>}
+          <StatusChip status={presenca.status} />
+        </div>
       </div>
       {presenca.motivo && <div className={styles.motivo}>{presenca.motivo}</div>}
-    </div>
+    </Card>
   );
 }

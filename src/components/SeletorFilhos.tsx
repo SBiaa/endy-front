@@ -1,6 +1,7 @@
 "use client";
 
 import type { Aluno } from "@/types";
+import { Avatar } from "./Avatar";
 import styles from "./SeletorFilhos.module.css";
 
 interface SeletorFilhosProps {
@@ -21,7 +22,7 @@ export function SeletorFilhos({
       {comOpcaoTodos && (
         <button
           type="button"
-          className={`${styles.botao} ${!valor ? styles.botaoAtivo : ""}`}
+          className={`${styles.botao} ${styles.botaoTodos} ${!valor ? styles.botaoAtivo : ""}`}
           onClick={() => onChange("")}
         >
           Todos
@@ -34,6 +35,7 @@ export function SeletorFilhos({
           className={`${styles.botao} ${valor === aluno.id ? styles.botaoAtivo : ""}`}
           onClick={() => onChange(aluno.id)}
         >
+          <Avatar nome={aluno.nome} size="sm" />
           {aluno.nome}
         </button>
       ))}

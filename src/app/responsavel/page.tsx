@@ -4,6 +4,10 @@ import { useEffect, useMemo, useState } from "react";
 import { fetchApi } from "@/lib/api";
 import { EmptyState } from "@/components/EmptyState";
 import { SeletorFilhos } from "@/components/SeletorFilhos";
+import { Card } from "@/components/Card";
+import { Avatar } from "@/components/Avatar";
+import { PageHeader } from "@/components/PageHeader";
+import { formatarDataRelativa } from "@/lib/data";
 import type { Aluno, Publicacao } from "@/types";
 import styles from "./feed.module.css";
 
@@ -74,7 +78,7 @@ export default function FeedPage() {
 
   function badgeInfo(pub: Publicacao): { texto: string; classe: string } {
     if (pub.tipo === "GERAL") {
-      return { texto: "Geral", classe: styles.badgeGeral };
+      return { texto: "Escola", classe: styles.badgeGeral };
     }
     if (pub.tipo === "TURMA") {
       return {
@@ -90,7 +94,7 @@ export default function FeedPage() {
 
   return (
     <div>
-      <h1 className={styles.title}>Feed</h1>
+      <PageHeader title="Feed" />
 
       {alunos && alunos.length > 0 && (
         <SeletorFilhos
@@ -124,20 +128,19 @@ export default function FeedPage() {
           {publicacoesFiltradas.map((pub) => {
             const badge = badgeInfo(pub);
             return (
-              <div key={pub.id} className={styles.post}>
+              <Card key={pub.id} className={styles.post}>
                 <div className={styles.postHeader}>
-                  <span className={`${styles.badge} ${badge.classe}`}>
-                    {badge.texto}
-                  </span>
-                  <span className={styles.postData}>
-                    {formatarDataHora(pub.createdAt)}
-                  </span>
+                  <Avatar nome={pub.autor?.nome ?? "?"} />
+                  <div className={styles.postAutorTexto}>
+                    <span className={styles.postAutorNome}>{pub.autor?.nome ?? "—"}</span>
+                    <span className={styles.postData} title={formatarDataHora(pub.createdAt)}>
+                      {formatarDataRelativa(pub.createdAt)}
+                    </span>
+                  </div>
+                  <span className={`${styles.badge} ${badge.classe}`}>{badge.texto}</span>
                 </div>
                 <p className={styles.postConteudo}>{pub.conteudo}</p>
-                {pub.autor && (
-                  <div className={styles.postAutor}>Por {pub.autor.nome}</div>
-                )}
-              </div>
+              </Card>
             );
           })}
         </div>
