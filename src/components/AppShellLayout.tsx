@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { UserRound, LogOut, type LucideIcon } from "lucide-react";
 import { fetchApi } from "@/lib/api";
+import { Avatar } from "./Avatar";
 import type { Usuario } from "@/types";
 import styles from "./AppShellLayout.module.css";
 
@@ -55,7 +57,16 @@ export function AppShellLayout({ navItems, children }: AppShellLayoutProps) {
   return (
     <div>
       <aside className={styles.sidebar}>
-        <div className={styles.brand}>Agenda Digital</div>
+        <div className={styles.brand}>
+          <Image
+            src="/brand/endy-logo.svg"
+            alt="Endy — agenda digital para creches"
+            width={444}
+            height={244}
+            priority
+            className={styles.brandLogo}
+          />
+        </div>
 
         <nav className={styles.nav}>
           {navItems.map(({ href, label, icon: Icon }) => (
@@ -73,7 +84,12 @@ export function AppShellLayout({ navItems, children }: AppShellLayoutProps) {
         </nav>
 
         <div className={styles.footer}>
-          {usuario && <div className={styles.userName}>{usuario.nome}</div>}
+          {usuario && (
+            <div className={styles.user}>
+              <Avatar nome={usuario.nome} size="sm" />
+              <span className={styles.userName}>{usuario.nome}</span>
+            </div>
+          )}
           <button
             type="button"
             className={styles.logoutButton}
@@ -85,7 +101,18 @@ export function AppShellLayout({ navItems, children }: AppShellLayoutProps) {
         </div>
       </aside>
 
-      <nav className={styles.bottomNav}>
+      <header className={styles.topBar}>
+        <Image
+          src="/brand/endy-simbolo.svg"
+          alt="Endy"
+          width={122}
+          height={140}
+          priority
+          className={styles.topBarLogo}
+        />
+      </header>
+
+      <nav className={styles.bottomNav} data-compact={navItems.length > 4}>
         {navItems.map(({ href, label, icon: Icon }) => (
           <Link
             key={href}
@@ -124,7 +151,9 @@ export function AppShellLayout({ navItems, children }: AppShellLayoutProps) {
         </div>
       )}
 
-      <main className={styles.content}>{children}</main>
+      <main className={styles.content}>
+        <div className={styles.contentInner}>{children}</div>
+      </main>
     </div>
   );
 }
