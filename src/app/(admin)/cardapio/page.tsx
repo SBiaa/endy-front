@@ -6,6 +6,8 @@ import { fetchApi } from "@/lib/api";
 import { Modal } from "@/components/Modal";
 import { Button } from "@/components/Button";
 import { Spinner } from "@/components/Spinner";
+import { Card } from "@/components/Card";
+import { PageHeader } from "@/components/PageHeader";
 import { validar } from "@/lib/validacao";
 import { cardapioSchema } from "@/schemas/cardapio";
 import { DIA_SEMANA_OPCOES, getDiaSemanaLabel } from "@/lib/cardapio";
@@ -90,7 +92,7 @@ export default function CardapioPage() {
 
   return (
     <div>
-      <h1 className={styles.title}>Cardápio da semana</h1>
+      <PageHeader title="Cardápio da semana" />
 
       {listError && <div className={styles.listError}>{listError}</div>}
 
@@ -102,7 +104,7 @@ export default function CardapioPage() {
             const item = itens.find((i) => i.diaSemana === valor);
 
             return (
-              <div key={valor} className={styles.dia}>
+              <Card key={valor} className={styles.dia}>
                 <div className={styles.diaHeader}>
                   <span className={styles.diaLabel}>{label}</span>
                   <button
@@ -129,7 +131,7 @@ export default function CardapioPage() {
                     <span className={styles.refeicaoValor}>{item?.lanche || "Não definido"}</span>
                   </div>
                 </div>
-              </div>
+              </Card>
             );
           })}
         </div>

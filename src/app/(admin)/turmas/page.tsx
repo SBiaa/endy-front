@@ -8,6 +8,8 @@ import { Button } from "@/components/Button";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
 import { CardGridSkeleton } from "@/components/CardGridSkeleton";
+import { Card } from "@/components/Card";
+import { PageHeader } from "@/components/PageHeader";
 import { validar } from "@/lib/validacao";
 import { turmaSchema } from "@/schemas/turma";
 import type { Turma } from "@/types";
@@ -119,13 +121,15 @@ export default function TurmasPage() {
 
   return (
     <div>
-      <div className={styles.header}>
-        <h1 className={styles.title}>Turmas</h1>
-        <Button onClick={abrirModalCriar}>
-          <Plus size={18} />
-          Nova turma
-        </Button>
-      </div>
+      <PageHeader
+        title="Turmas"
+        action={
+          <Button onClick={abrirModalCriar}>
+            <Plus size={18} />
+            Nova turma
+          </Button>
+        }
+      />
 
       {listError && <div className={styles.listError}>{listError}</div>}
 
@@ -142,7 +146,7 @@ export default function TurmasPage() {
       {turmas !== null && turmas.length > 0 && (
         <div className={styles.grid}>
           {turmas.map((turma) => (
-            <div key={turma.id} className={styles.card}>
+            <Card key={turma.id} className={styles.card}>
               <div className={styles.cardTitle}>{turma.nome}</div>
 
               <div className={styles.stats}>
@@ -177,7 +181,7 @@ export default function TurmasPage() {
                   <Trash2 size={16} />
                 </button>
               </div>
-            </div>
+            </Card>
           ))}
         </div>
       )}

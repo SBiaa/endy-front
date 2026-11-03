@@ -1,23 +1,8 @@
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-bottom: var(--space-5);
-  flex-wrap: wrap;
-}
-
-.title {
-  font-size: var(--text-2xl);
-  font-weight: 700;
-  color: var(--color-text);
-}
-
 .filterRow {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-5);
 }
 
 .filterRow label {
@@ -27,19 +12,26 @@
 }
 
 .filterSelect {
+  min-height: 44px;
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   font: inherit;
-  font-size: var(--text-sm);
+  font-size: var(--text-md);
   background: var(--color-surface);
   color: var(--color-text);
+}
+
+.filterSelect:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
 
 .listError {
   color: var(--color-error);
   background: var(--color-error-bg);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   padding: var(--space-4);
   font-size: var(--text-sm);
   margin-bottom: var(--space-5);
@@ -52,11 +44,6 @@
 }
 
 .card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  padding: var(--space-5);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -64,12 +51,14 @@
 
 .cardHeader {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+  align-items: center;
   gap: var(--space-3);
 }
 
 .cardTitle {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-display);
   font-size: var(--text-lg);
   font-weight: 600;
   color: var(--color-text);
@@ -83,24 +72,25 @@
 .badge {
   flex-shrink: 0;
   padding: var(--space-1) var(--space-3);
-  border-radius: 999px;
-  font-size: var(--text-xs);
-  font-weight: 600;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 500;
   white-space: nowrap;
 }
 
 .badgeProfessor {
-  background: var(--color-primary-light);
+  background: var(--color-primary-soft);
   color: var(--color-primary);
 }
 
 .badgeResponsavel {
-  background: var(--color-neutral-100);
-  color: var(--color-neutral-600);
+  background: var(--color-accent-soft);
+  color: var(--endy-laranja-700);
 }
 
 .actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
@@ -112,24 +102,25 @@
 .iconActions {
   display: flex;
   gap: var(--space-2);
+  margin-left: auto;
 }
 
 .iconButton {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: none;
   color: var(--color-text-muted);
   cursor: pointer;
 }
 
 .iconButton:hover {
-  background: var(--color-neutral-100);
-  color: var(--color-text);
+  background: var(--color-surface-soft);
+  color: var(--color-primary);
 }
 
 .iconButton:disabled {
@@ -156,17 +147,21 @@
 
 .field input,
 .field select {
-  padding: var(--space-3);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
   font: inherit;
-  font-size: var(--text-base);
+  font-size: var(--text-md);
 }
 
 .field input:focus,
 .field select:focus {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 1px;
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
 
 .form {
@@ -202,9 +197,9 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  background: var(--color-neutral-100);
+  background: var(--color-surface-soft);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   padding: var(--space-4);
 }
 
@@ -219,9 +214,10 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  min-height: 44px;
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: var(--color-surface);
   font: inherit;
   font-size: var(--text-sm);
@@ -232,7 +228,7 @@
 }
 
 .copyButton:hover {
-  background: var(--color-neutral-100);
+  background: var(--color-surface-soft);
 }
 
 .vinculosContent {

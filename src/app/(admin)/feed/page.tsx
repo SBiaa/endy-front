@@ -8,6 +8,9 @@ import { Button } from "@/components/Button";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
 import { PublicacaoForm } from "@/components/PublicacaoForm";
+import { Card } from "@/components/Card";
+import { Avatar } from "@/components/Avatar";
+import { PageHeader } from "@/components/PageHeader";
 import type { Aluno, Turma, Publicacao } from "@/types";
 import styles from "./feed.module.css";
 
@@ -79,13 +82,15 @@ export default function FeedPage() {
 
   return (
     <div>
-      <div className={styles.header}>
-        <h1 className={styles.title}>Feed</h1>
-        <Button onClick={() => setModalAberto(true)}>
-          <Plus size={18} />
-          Novo post
-        </Button>
-      </div>
+      <PageHeader
+        title="Feed"
+        action={
+          <Button onClick={() => setModalAberto(true)}>
+            <Plus size={18} />
+            Novo post
+          </Button>
+        }
+      />
 
       {listError && <div className={styles.listError}>{listError}</div>}
 
@@ -114,11 +119,17 @@ export default function FeedPage() {
           {publicacoes.map((pub) => {
             const badge = badgeInfo(pub);
             return (
-              <div key={pub.id} className={styles.post}>
+              <Card key={pub.id} className={styles.post}>
                 <div className={styles.postHeader}>
-                  <span className={`${styles.badge} ${badge.classe}`}>{badge.texto}</span>
+                  <div className={styles.postAutorInfo}>
+                    <Avatar nome={pub.autor?.nome ?? "?"} />
+                    <div className={styles.postAutorTexto}>
+                      <span className={styles.postAutorNome}>{pub.autor?.nome ?? "—"}</span>
+                      <span className={styles.postData}>{formatarDataHora(pub.createdAt)}</span>
+                    </div>
+                  </div>
                   <div className={styles.postHeaderRight}>
-                    <span className={styles.postData}>{formatarDataHora(pub.createdAt)}</span>
+                    <span className={`${styles.badge} ${badge.classe}`}>{badge.texto}</span>
                     <button
                       type="button"
                       className={styles.iconButton}
@@ -133,8 +144,7 @@ export default function FeedPage() {
                   </div>
                 </div>
                 <p className={styles.postConteudo}>{pub.conteudo}</p>
-                {pub.autor && <div className={styles.postAutor}>Por {pub.autor.nome}</div>}
-              </div>
+              </Card>
             );
           })}
         </div>

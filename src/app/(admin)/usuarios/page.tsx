@@ -9,6 +9,9 @@ import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
 import { CardGridSkeleton } from "@/components/CardGridSkeleton";
 import { Spinner } from "@/components/Spinner";
+import { Card } from "@/components/Card";
+import { Avatar } from "@/components/Avatar";
+import { PageHeader } from "@/components/PageHeader";
 import { validar } from "@/lib/validacao";
 import { usuarioSchema } from "@/schemas/usuario";
 import type { Aluno, Turma, Usuario } from "@/types";
@@ -365,13 +368,15 @@ export default function UsuariosPage() {
 
   return (
     <div>
-      <div className={styles.header}>
-        <h1 className={styles.title}>Usuários</h1>
-        <Button onClick={abrirModalCriar}>
-          <Plus size={18} />
-          Novo usuário
-        </Button>
-      </div>
+      <PageHeader
+        title="Usuários"
+        action={
+          <Button onClick={abrirModalCriar}>
+            <Plus size={18} />
+            Novo usuário
+          </Button>
+        }
+      />
 
       <div className={styles.filterRow}>
         <label htmlFor="filtroPapel">Papel</label>
@@ -402,8 +407,9 @@ export default function UsuariosPage() {
       {usuariosFiltrados !== null && usuariosFiltrados.length > 0 && (
         <div className={styles.grid}>
           {usuariosFiltrados.map((usuario) => (
-            <div key={usuario.id} className={styles.card}>
+            <Card key={usuario.id} className={styles.card}>
               <div className={styles.cardHeader}>
+                <Avatar nome={usuario.nome} />
                 <div className={styles.cardTitle}>{usuario.nome}</div>
                 <span
                   className={`${styles.badge} ${
@@ -455,7 +461,7 @@ export default function UsuariosPage() {
                   </button>
                 </div>
               </div>
-            </div>
+            </Card>
           ))}
         </div>
       )}
