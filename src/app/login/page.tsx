@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { fetchApi } from "@/lib/api";
+import { Button } from "@/components/Button";
 import type { Usuario } from "@/types";
 import styles from "./login.module.css";
 
@@ -42,6 +44,14 @@ export default function LoginPage() {
   return (
     <div className={styles.container}>
       <form className={styles.card} onSubmit={handleSubmit}>
+        <Image
+          src="/brand/endy-logo.svg"
+          alt="Endy — agenda digital para creches"
+          width={444}
+          height={244}
+          priority
+          className={styles.logo}
+        />
         <h1 className={styles.title}>Entrar</h1>
 
         <div className={styles.field}>
@@ -66,11 +76,15 @@ export default function LoginPage() {
           />
         </div>
 
-        {erro && <p className={styles.error}>{erro}</p>}
+        {erro && (
+          <p className={styles.error} role="alert">
+            {erro}
+          </p>
+        )}
 
-        <button className={styles.button} type="submit" disabled={carregando}>
+        <Button className={styles.button} type="submit" disabled={carregando}>
           {carregando ? "Entrando..." : "Entrar"}
-        </button>
+        </Button>
       </form>
     </div>
   );
