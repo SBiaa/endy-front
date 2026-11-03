@@ -1,15 +1,18 @@
 .button {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-5);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-5);
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   font: inherit;
   font-size: var(--text-sm);
   font-weight: 600;
+  line-height: 1.2;
   cursor: pointer;
+  transition: background 0.15s ease;
 }
 
 .button:disabled {
@@ -19,7 +22,7 @@
 
 .primary {
   background: var(--color-primary);
-  color: #ffffff;
+  color: var(--color-on-primary);
 }
 
 .primary:hover:not(:disabled) {
@@ -27,20 +30,19 @@
 }
 
 .secondary {
-  background: none;
-  border: 1px solid var(--color-border);
-  color: var(--color-text);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
 }
 
 .secondary:hover:not(:disabled) {
-  background: var(--color-neutral-100);
+  background: var(--endy-roxo-200);
 }
 
 .danger {
   background: var(--color-error);
-  color: #ffffff;
+  color: var(--color-on-primary);
 }
 
 .danger:hover:not(:disabled) {
-  background: #9c3f36;
+  background: color-mix(in srgb, var(--color-error) 85%, black);
 }
