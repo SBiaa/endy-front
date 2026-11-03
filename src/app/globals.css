@@ -10,39 +10,83 @@ body {
 }
 
 :root {
-  /* Cor primária — terracota */
-  --color-primary: #c1633b;
-  --color-primary-hover: #a34f2d;
-  --color-primary-light: #f5e6dc;
+  /* ---- Paleta base Endy ---- */
+  --endy-roxo-50: #f5f2ff;
+  --endy-roxo-100: #e9e3ff;
+  --endy-roxo-200: #d6ccff;
+  --endy-roxo-300: #b5a3f2;
+  --endy-roxo-400: #8463e3;
+  --endy-roxo-500: #5b34d1;
+  --endy-roxo-600: #4a27b3;
+  --endy-roxo-700: #3b1f8f;
+  --endy-roxo-900: #2a2440;
 
-  /* Neutros com leve matiz quente */
-  --color-neutral-50: #faf8f6;
-  --color-neutral-100: #f2eee9;
-  --color-neutral-200: #e5ddd4;
-  --color-neutral-300: #d3c7ba;
-  --color-neutral-400: #a89c8c;
-  --color-neutral-500: #837666;
-  --color-neutral-600: #635749;
-  --color-neutral-700: #4a4038;
-  --color-neutral-800: #332c26;
-  --color-neutral-900: #211c18;
+  --endy-laranja-100: #fff1d9;
+  --endy-laranja-300: #ffcf80;
+  --endy-laranja-500: #ffb23f;
+  --endy-laranja-700: #8f5500;
 
-  /* Semânticas */
-  --color-success: #4b8b63;
-  --color-success-bg: #e8f2ea;
-  --color-error: #b84c42;
-  --color-error-bg: #fbeae8;
-  --color-warning: #a8791f;
-  --color-warning-bg: #f7ecd7;
+  --endy-turquesa-100: #ddf7f6;
+  --endy-turquesa-500: #1fc4c0;
+  --endy-turquesa-700: #0b6b68;
 
-  /* Superfícies */
-  --color-bg: var(--color-neutral-50);
-  --color-surface: #ffffff;
-  --color-border: var(--color-neutral-200);
-  --color-text: var(--color-neutral-800);
-  --color-text-muted: var(--color-neutral-500);
+  --endy-vermelho-100: #fde8e8;
+  --endy-vermelho-700: #b42318;
 
-  /* Espaçamento */
+  --endy-creme: #fff8ee;
+  --endy-branco: #ffffff;
+  --endy-cinza-500: #6b6580;
+  --endy-cinza-200: #e7e2f0;
+
+  /* ---- Papéis (use estes no código) ---- */
+  --color-bg: var(--endy-creme);
+  --color-surface: var(--endy-branco);
+  --color-surface-soft: var(--endy-roxo-50);
+  --color-border: var(--endy-cinza-200);
+  --color-text: var(--endy-roxo-900);
+  --color-text-muted: var(--endy-cinza-500);
+
+  --color-primary: var(--endy-roxo-500);
+  --color-primary-hover: var(--endy-roxo-600);
+  --color-primary-soft: var(--endy-roxo-100);
+  --color-on-primary: var(--endy-branco);
+
+  --color-accent: var(--endy-laranja-500);
+  --color-accent-soft: var(--endy-laranja-100);
+  --color-on-accent: var(--endy-roxo-900);
+
+  /* Status da chamada */
+  --color-presente-bg: var(--endy-turquesa-100);
+  --color-presente-text: var(--endy-turquesa-700);
+  --color-ausente-bg: var(--endy-vermelho-100);
+  --color-ausente-text: var(--endy-vermelho-700);
+  --color-justificado-bg: var(--endy-laranja-100);
+  --color-justificado-text: var(--endy-laranja-700);
+
+  --color-focus-ring: var(--endy-roxo-300);
+
+  /* ---- Semânticas (mapeadas para a paleta Endy) ---- */
+  --color-success: var(--endy-turquesa-700);
+  --color-success-bg: var(--endy-turquesa-100);
+  --color-error: var(--endy-vermelho-700);
+  --color-error-bg: var(--endy-vermelho-100);
+  --color-warning: var(--endy-laranja-700);
+  --color-warning-bg: var(--endy-laranja-100);
+
+  /* ---- Neutros (mapeados para a paleta Endy) ---- */
+  --color-neutral-50: var(--endy-roxo-50);
+  --color-neutral-100: var(--endy-roxo-50);
+  --color-neutral-200: var(--endy-cinza-200);
+  --color-neutral-300: var(--endy-roxo-200);
+  --color-neutral-400: var(--endy-cinza-500);
+  --color-neutral-500: var(--endy-cinza-500);
+  --color-neutral-600: var(--endy-cinza-500);
+  --color-neutral-700: var(--endy-roxo-900);
+  --color-neutral-800: var(--endy-roxo-900);
+  --color-neutral-900: var(--endy-roxo-900);
+  --color-primary-light: var(--color-primary-soft);
+
+  /* ---- Espaçamento ---- */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -52,27 +96,54 @@ body {
   --space-7: 48px;
   --space-8: 64px;
 
-  /* Raio */
-  --radius-sm: 6px;
+  /* ---- Forma ---- */
+  --radius-sm: 8px;
   --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
 
-  /* Tipografia */
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Helvetica, Arial, sans-serif;
+  --shadow-card: 0 1px 2px rgba(42, 36, 64, 0.06),
+    0 4px 16px rgba(42, 36, 64, 0.06);
+  --shadow-pop: 0 8px 32px rgba(42, 36, 64, 0.14);
+  --shadow-sm: var(--shadow-card);
+
+  /* ---- Tipografia ---- */
+  --font-display: var(--font-fredoka), "Nunito", system-ui, sans-serif;
+  --font-body: var(--font-poppins), system-ui, sans-serif;
+  --font-sans: var(--font-body);
+
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
-  --text-base: 1rem;
+  --text-md: 1rem;
+  --text-base: var(--text-md);
   --text-lg: 1.125rem;
   --text-xl: 1.5rem;
-  --text-2xl: 1.875rem;
-
-  /* Sombra */
-  --shadow-sm: 0 1px 2px rgba(60, 40, 20, 0.06), 0 1px 3px rgba(60, 40, 20, 0.08);
+  --text-2xl: 2rem;
 }
 
 body {
   background: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-sans);
-  font-size: var(--text-base);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
 }
