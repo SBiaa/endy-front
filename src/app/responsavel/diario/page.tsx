@@ -74,7 +74,7 @@ export default function DiarioPage() {
         <EmptyState
           message={`Nenhum registro ainda para ${
             alunoSelecionado?.nome ?? "este filho"
-          }.`}
+          }. O diário aparece aqui assim que o professor preencher o dia.`}
         />
       )}
 

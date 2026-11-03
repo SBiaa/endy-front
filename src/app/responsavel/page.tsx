@@ -121,7 +121,7 @@ export default function FeedPage() {
 
       {publicacoesFiltradas !== null &&
         publicacoesFiltradas.length === 0 &&
-        !listError && <EmptyState message="Nenhuma publicação ainda." />}
+        !listError && <EmptyState message="Nenhuma publicação por aqui ainda. Quando a escola ou a turma postar, você vê aqui." />}
 
       {publicacoesFiltradas !== null && publicacoesFiltradas.length > 0 && (
         <div className={styles.postsList}>

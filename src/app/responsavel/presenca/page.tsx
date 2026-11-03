@@ -66,7 +66,7 @@ export default function PresencaPage() {
       {presencas === null && !listError && <Spinner />}
 
       {presencas !== null && presencas.length === 0 && !listError && (
-        <EmptyState message="Nenhum registro de presença ainda." />
+        <EmptyState message="Ainda não há registros de presença. Assim que a escola fizer a chamada, eles aparecem aqui." />
       )}
 
       {presencaHoje && (
