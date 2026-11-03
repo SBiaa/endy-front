@@ -6,6 +6,7 @@ import { Users } from "lucide-react";
 import { fetchApi } from "@/lib/api";
 import { EmptyState } from "@/components/EmptyState";
 import { CardGridSkeleton } from "@/components/CardGridSkeleton";
+import { PageHeader } from "@/components/PageHeader";
 import type { Turma } from "@/types";
 import styles from "./professor.module.css";
 
@@ -25,7 +26,7 @@ export default function MinhasTurmasPage() {
 
   return (
     <div>
-      <h1 className={styles.title}>Minhas Turmas</h1>
+      <PageHeader title="Minhas Turmas" />
 
       {listError && <div className={styles.listError}>{listError}</div>}
 

@@ -2,30 +2,37 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  min-height: 44px;
   font-size: var(--text-sm);
+  font-weight: 500;
   color: var(--color-text-muted);
   text-decoration: none;
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-3);
 }
 
 .backLink:hover {
-  color: var(--color-text);
+  color: var(--color-primary);
 }
 
 .card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  padding: var(--space-6);
   max-width: 480px;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
 }
 
 .nome {
+  font-family: var(--font-display);
   font-size: var(--text-xl);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-text);
-  margin-bottom: var(--space-3);
 }
 
 .aviso {
@@ -36,7 +43,7 @@
 .loadError {
   color: var(--color-error);
   background: var(--color-error-bg);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   padding: var(--space-4);
   font-size: var(--text-sm);
 }

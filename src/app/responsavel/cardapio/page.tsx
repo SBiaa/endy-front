@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { fetchApi } from "@/lib/api";
 import { Spinner } from "@/components/Spinner";
 import { CardapioLista } from "@/components/CardapioLista";
+import { PageHeader } from "@/components/PageHeader";
 import type { ItemCardapio } from "@/types";
 import styles from "./cardapio.module.css";
 
@@ -22,7 +23,7 @@ export default function CardapioPage() {
 
   return (
     <div>
-      <h1 className={styles.title}>Cardápio da semana</h1>
+      <PageHeader title="Cardápio da semana" />
 
       {listError && <div className={styles.listError}>{listError}</div>}
 

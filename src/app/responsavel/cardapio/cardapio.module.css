@@ -1,14 +1,7 @@
-.title {
-  font-size: var(--text-2xl);
-  font-weight: 700;
-  color: var(--color-text);
-  margin-bottom: var(--space-5);
-}
-
 .listError {
   color: var(--color-error);
   background: var(--color-error-bg);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   padding: var(--space-4);
   font-size: var(--text-sm);
   margin-bottom: var(--space-5);

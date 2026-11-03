@@ -9,6 +9,9 @@ import { Modal } from "@/components/Modal";
 import { Button } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
 import { Spinner } from "@/components/Spinner";
+import { Card } from "@/components/Card";
+import { Avatar } from "@/components/Avatar";
+import { PageHeader } from "@/components/PageHeader";
 import { PublicacaoForm } from "@/components/PublicacaoForm";
 import { RegistroDiarioForm } from "@/components/RegistroDiarioForm";
 import { ChamadaForm } from "@/components/ChamadaForm";
@@ -71,21 +74,23 @@ export default function TurmaDetalhePage({
 
       {turma && (
         <>
-          <div className={styles.header}>
-            <h1 className={styles.title}>{turma.nome}</h1>
-            <div className={styles.headerActions}>
-              <Button variant="secondary" onClick={() => setModalChamadaAberto(true)}>
-                <ClipboardCheck size={16} />
-                Fazer chamada
-              </Button>
-              <Button
-                onClick={() => setModalPublicacao({ tipo: "TURMA", turmaId: turma.id })}
-              >
-                <Send size={16} />
-                Publicar na turma
-              </Button>
-            </div>
-          </div>
+          <PageHeader
+            title={turma.nome}
+            action={
+              <div className={styles.headerActions}>
+                <Button variant="secondary" onClick={() => setModalChamadaAberto(true)}>
+                  <ClipboardCheck size={16} />
+                  Fazer chamada
+                </Button>
+                <Button
+                  onClick={() => setModalPublicacao({ tipo: "TURMA", turmaId: turma.id })}
+                >
+                  <Send size={16} />
+                  Publicar na turma
+                </Button>
+              </div>
+            }
+          />
 
           <h2 className={styles.sectionTitle}>Alunos</h2>
 
@@ -94,8 +99,9 @@ export default function TurmaDetalhePage({
           ) : (
             <div className={styles.alunosList}>
               {turma.alunos.map((aluno) => (
-                <div key={aluno.id} className={styles.alunoRow}>
+                <Card key={aluno.id} className={styles.alunoRow}>
                   <div className={styles.alunoInfo}>
+                    <Avatar nome={aluno.nome} />
                     <span className={styles.alunoNome}>{aluno.nome}</span>
                     <span className={styles.badge}>
                       {calcularIdadeLabel(aluno.dataNascimento)}
@@ -121,7 +127,7 @@ export default function TurmaDetalhePage({
                       Registrar diário
                     </Button>
                   </div>
-                </div>
+                </Card>
               ))}
             </div>
           )}

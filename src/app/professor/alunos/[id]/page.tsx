@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { fetchApi } from "@/lib/api";
 import { Spinner } from "@/components/Spinner";
+import { Card } from "@/components/Card";
+import { Avatar } from "@/components/Avatar";
 import type { Aluno } from "@/types";
 import styles from "./alunoPerfil.module.css";
 
@@ -38,10 +40,13 @@ export default function PerfilAlunoPage({
       {!aluno && !loadError && <Spinner />}
 
       {aluno && (
-        <div className={styles.card}>
-          <div className={styles.nome}>{aluno.nome}</div>
+        <Card className={styles.card}>
+          <div className={styles.cabecalho}>
+            <Avatar nome={aluno.nome} size="lg" />
+            <div className={styles.nome}>{aluno.nome}</div>
+          </div>
           <p className={styles.aviso}>Perfil completo em breve.</p>
-        </div>
+        </Card>
       )}
     </div>
   );

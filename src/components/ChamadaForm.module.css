@@ -4,6 +4,7 @@
   gap: var(--space-5);
   max-height: 70vh;
   overflow-y: auto;
+  padding: 3px;
 }
 
 .field {
@@ -19,16 +20,20 @@
 }
 
 .field input {
-  padding: var(--space-3);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
   font: inherit;
-  font-size: var(--text-base);
+  font-size: var(--text-md);
 }
 
 .field input:focus {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 1px;
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
 
 .alunosList {
@@ -43,7 +48,7 @@
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
 }
 
 .alunoLinha {
@@ -55,7 +60,7 @@
 }
 
 .alunoNome {
-  font-size: var(--text-base);
+  font-size: var(--text-md);
   font-weight: 600;
   color: var(--color-text);
 }
@@ -67,37 +72,38 @@
 }
 
 .pill {
-  padding: var(--space-2) var(--space-3);
+  min-height: 40px;
+  padding: var(--space-2) var(--space-4);
   border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background: none;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
   font: inherit;
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--color-text-muted);
   cursor: pointer;
 }
 
 .pill:hover {
-  background: var(--color-neutral-100);
+  background: var(--color-surface-soft);
 }
 
 .pillPresente.pillAtivo {
-  background: var(--color-success-bg);
-  border-color: var(--color-success);
-  color: var(--color-success);
+  background: var(--color-presente-bg);
+  border-color: var(--color-presente-text);
+  color: var(--color-presente-text);
 }
 
 .pillAusente.pillAtivo {
-  background: var(--color-error-bg);
-  border-color: var(--color-error);
-  color: var(--color-error);
+  background: var(--color-ausente-bg);
+  border-color: var(--color-ausente-text);
+  color: var(--color-ausente-text);
 }
 
 .pillJustificado.pillAtivo {
-  background: var(--color-warning-bg);
-  border-color: var(--color-warning);
-  color: var(--color-warning);
+  background: var(--color-justificado-bg);
+  border-color: var(--color-justificado-text);
+  color: var(--color-justificado-text);
 }
 
 .motivoField {
@@ -107,16 +113,20 @@
 }
 
 .motivoField input {
+  min-height: 44px;
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
   font: inherit;
-  font-size: var(--text-sm);
+  font-size: var(--text-md);
 }
 
 .motivoField input:focus {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 1px;
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
 
 .erro {
@@ -127,7 +137,7 @@
 .sucesso {
   color: var(--color-success);
   background: var(--color-success-bg);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   padding: var(--space-5);
   text-align: center;
   font-weight: 600;
