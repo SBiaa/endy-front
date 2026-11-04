@@ -1,0 +1,159 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  /* 88px = altura do menu, que fica por cima do hero */
+  padding: 88px 24px 0;
+  background-color: var(--color-primary);
+  background-image: radial-gradient(rgb(255 255 255 / 0.12) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+  color: var(--color-on-primary);
+}
+
+.anel {
+  position: absolute;
+  left: -120px;
+  top: 180px;
+}
+
+.quadrado {
+  position: absolute;
+  right: -80px;
+  top: 90px;
+}
+
+.brilhoLaranja {
+  position: absolute;
+  left: 16%;
+  top: 150px;
+}
+
+.brilhoTurquesa {
+  position: absolute;
+  right: 18%;
+  top: 300px;
+}
+
+.conteudo {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  text-align: center;
+}
+
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 16px 6px 8px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.12);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.seloIcone {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.titulo {
+  max-width: 900px;
+  font-size: clamp(2.25rem, 1.2rem + 4.4vw, 4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.destaque {
+  position: relative;
+  display: inline-block;
+}
+
+.sublinhado {
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+}
+
+.subtitulo {
+  max-width: 680px;
+  font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.1875rem);
+  color: var(--endy-roxo-100);
+}
+
+.cta {
+  padding: 16px 30px;
+  border-radius: 14px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.cta:hover {
+  background: var(--endy-laranja-300);
+  color: var(--color-on-accent);
+}
+
+.cta:focus-visible {
+  outline-color: var(--endy-branco);
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding: 72px 16px 0;
+  }
+
+  .conteudo {
+    padding-top: 32px;
+    gap: 18px;
+  }
+
+  .anel {
+    width: 220px;
+    height: 220px;
+    left: -120px;
+    top: 300px;
+  }
+
+  .quadrado {
+    width: 170px;
+    height: 170px;
+    right: -90px;
+    top: 60px;
+  }
+
+  .brilhoLaranja {
+    width: 36px;
+    height: 36px;
+    left: 4%;
+    top: 96px;
+  }
+
+  .brilhoTurquesa {
+    width: 28px;
+    height: 28px;
+    right: 6%;
+    top: 360px;
+  }
+
+  .cta {
+    width: 100%;
+    max-width: 380px;
+    padding: 14px 20px;
+  }
+}

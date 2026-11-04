@@ -1,0 +1,6 @@
+.landing {
+  position: relative;
+  /* As formas decorativas saem pelas laterais: corta sem criar rolagem. */
+  overflow-x: clip;
+  line-height: 1.6;
+}

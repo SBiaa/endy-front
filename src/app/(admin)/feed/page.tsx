@@ -36,8 +36,8 @@ export default function FeedPage() {
   const [excluindo, setExcluindo] = useState(false);
   const [erroExclusao, setErroExclusao] = useState("");
 
-  function recarregarPublicacoes() {
-    setListError("");
+  // Só atualiza o estado quando a resposta chega, então pode rodar no efeito.
+  function buscarPublicacoes() {
     fetchApi("/publicacoes")
       .then(setPublicacoes)
       .catch((err) => {
@@ -46,8 +46,13 @@ export default function FeedPage() {
       });
   }
 
+  function recarregarPublicacoes() {
+    setListError("");
+    buscarPublicacoes();
+  }
+
   useEffect(() => {
-    recarregarPublicacoes();
+    buscarPublicacoes();
     fetchApi("/turmas").then(setTurmas).catch(() => {});
     fetchApi("/alunos").then(setAlunos).catch(() => {});
   }, []);

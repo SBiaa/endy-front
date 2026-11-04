@@ -1,0 +1,87 @@
+.secao {
+  position: relative;
+  padding: 96px 24px;
+  background: var(--color-surface);
+}
+
+/* Sobe um pouco sobre a seção anterior, como no design. */
+.mancha {
+  position: absolute;
+  right: -80px;
+  top: -60px;
+}
+
+.conteudo {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.titulo {
+  max-width: 700px;
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.grade {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 30px;
+  border-radius: var(--radius-xl);
+}
+
+.fundoRoxo {
+  background: var(--color-surface-soft);
+}
+
+.fundoCreme {
+  background: var(--color-bg);
+}
+
+.fundoTurquesa {
+  background: var(--endy-turquesa-50);
+}
+
+.cardTitulo {
+  font-family: var(--font-body);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.cardTexto {
+  color: var(--color-text-soft);
+}
+
+@media (max-width: 720px) {
+  .secao {
+    padding: 64px 16px;
+  }
+
+  .mancha {
+    width: 160px;
+    height: 160px;
+    top: -40px;
+  }
+
+  .conteudo {
+    gap: 28px;
+  }
+
+  .card {
+    padding: var(--space-5);
+  }
+}

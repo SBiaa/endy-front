@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Endy",
     short_name: "Endy",
     description: "Endy — agenda digital para creches",
-    start_url: "/",
+    start_url: "/login",
     display: "standalone",
     background_color: "#FFF8EE",
     theme_color: "#5B34D1",

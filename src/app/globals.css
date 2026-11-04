@@ -38,6 +38,14 @@ body {
   --endy-cinza-500: #6b6580;
   --endy-cinza-200: #e7e2f0;
 
+  /* Tons extras usados na landing (site institucional) */
+  --endy-roxo-450: #7552e0; /* formas decorativas sobre o roxo da marca */
+  --endy-roxo-800: #3b3358; /* formas decorativas sobre fundo escuro */
+  --endy-cinza-700: #4f4866; /* texto de apoio com mais contraste */
+  --endy-turquesa-50: #eaf9f8;
+  --endy-turquesa-200: #c9f0ee;
+  --endy-bege-500: #c9a66b; /* linhas da ilustração de registro */
+
   /* ---- Papéis (use estes no código) ---- */
   --color-bg: var(--endy-creme);
   --color-surface: var(--endy-branco);
@@ -45,6 +53,7 @@ body {
   --color-border: var(--endy-cinza-200);
   --color-text: var(--endy-roxo-900);
   --color-text-muted: var(--endy-cinza-500);
+  --color-text-soft: var(--endy-cinza-700);
 
   --color-primary: var(--endy-roxo-500);
   --color-primary-hover: var(--endy-roxo-600);
@@ -130,4 +139,10 @@ h3 {
 :focus-visible {
   outline: 3px solid var(--color-focus-ring);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

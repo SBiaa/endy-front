@@ -32,8 +32,8 @@ export default function CardapioPage() {
   const [erroForm, setErroForm] = useState("");
   const [erros, setErros] = useState<Record<string, string>>({});
 
-  function recarregar() {
-    setListError("");
+  // Só atualiza o estado quando a resposta chega, então pode rodar no efeito.
+  function buscarCardapio() {
     fetchApi("/cardapio")
       .then(setItens)
       .catch((err) => {
@@ -42,7 +42,14 @@ export default function CardapioPage() {
       });
   }
 
-  useEffect(recarregar, []);
+  function recarregar() {
+    setListError("");
+    buscarCardapio();
+  }
+
+  useEffect(() => {
+    buscarCardapio();
+  }, []);
 
   function abrirModalEditar(dia: DiaSemana) {
     const item = itens?.find((i) => i.diaSemana === dia);

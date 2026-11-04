@@ -37,14 +37,15 @@ export function ChamadaForm({ turmaId, alunos, onSuccess, onCancel }: ChamadaFor
   const [enviando, setEnviando] = useState(false);
   const [sucesso, setSucesso] = useState(false);
 
+  // "carregando" começa true e volta a true em trocarData, fora do efeito.
   useEffect(() => {
-    setCarregando(true);
-    setErro("");
-
+    // Ignora a resposta de uma data antiga se a data mudar antes dela chegar.
+    let ativo = true;
     const alunoIds = new Set(alunos.map((aluno) => aluno.id));
 
     fetchApi(`/presencas?data=${data}`)
       .then((existentes: Presenca[]) => {
+        if (!ativo) return;
         const iniciais: Record<string, RegistroAluno> = {};
         for (const aluno of alunos) {
           iniciais[aluno.id] = { status: "", motivo: "" };
@@ -60,10 +61,23 @@ export function ChamadaForm({ turmaId, alunos, onSuccess, onCancel }: ChamadaFor
         setRegistros(iniciais);
       })
       .catch((err) => {
+        if (!ativo) return;
         setErro(err instanceof Error ? err.message : "Erro ao carregar chamada");
       })
-      .finally(() => setCarregando(false));
+      .finally(() => {
+        if (ativo) setCarregando(false);
+      });
+
+    return () => {
+      ativo = false;
+    };
   }, [data, alunos]);
+
+  function trocarData(novaData: string) {
+    setData(novaData);
+    setCarregando(true);
+    setErro("");
+  }
 
   function definirStatus(alunoId: string, status: StatusPresenca) {
     setRegistros((atual) => ({
@@ -71,7 +85,9 @@ export function ChamadaForm({ turmaId, alunos, onSuccess, onCancel }: ChamadaFor
       [alunoId]: { ...atual[alunoId], status },
     }));
     setErros((atual) => {
-      const { [alunoId]: _removido, ...resto } = atual;
+      if (!(alunoId in atual)) return atual;
+      const resto = { ...atual };
+      delete resto[alunoId];
       return resto;
     });
   }
@@ -147,7 +163,7 @@ export function ChamadaForm({ turmaId, alunos, onSuccess, onCancel }: ChamadaFor
           id="dataChamada"
           type="date"
           value={data}
-          onChange={(e) => setData(e.target.value)}
+          onChange={(e) => trocarData(e.target.value)}
         />
       </div>
 
