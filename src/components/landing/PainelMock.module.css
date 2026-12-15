@@ -1,0 +1,351 @@
+.palco {
+  position: relative;
+  width: 100%;
+  max-width: 1040px;
+  margin-top: 26px; /* + 22px de gap do hero = 48px do design */
+}
+
+.cardChamada {
+  left: -36px;
+  top: 90px;
+  transform: rotate(-3deg);
+}
+
+.cardAviso {
+  right: -40px;
+  top: 240px;
+  transform: rotate(3deg);
+}
+
+.painel {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  display: flex;
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-align: left;
+  box-shadow: 0 -10px 50px rgb(0 0 0 / 0.18);
+}
+
+/* ---- Menu lateral ---- */
+
+.lateral {
+  flex: 0 0 220px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: 22px 16px;
+  border-right: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+}
+
+.logo {
+  align-self: flex-start;
+  height: 26px;
+  width: auto;
+  margin: 0 8px 14px;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  color: var(--color-text-soft);
+}
+
+.item svg {
+  color: var(--color-text-muted);
+}
+
+.itemAtivo {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.itemAtivo svg {
+  color: var(--color-primary);
+}
+
+/* ---- Área principal ---- */
+
+.principal {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--color-bg);
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.saudacao {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.avatar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.numeros {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-3);
+}
+
+.numero {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--color-surface);
+}
+
+.numeroIcone {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.tomRoxo {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.tomLaranja {
+  background: var(--endy-laranja-100);
+  color: var(--endy-laranja-700);
+}
+
+.tomTurquesa {
+  background: var(--endy-turquesa-100);
+  color: var(--endy-turquesa-700);
+}
+
+.numeroTexto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.numeroRotulo {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.numeroValor {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 600;
+}
+
+.alerta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--endy-laranja-100);
+  font-size: var(--text-sm);
+}
+
+.alerta svg {
+  flex: none;
+  color: var(--endy-laranja-700);
+}
+
+.alertaTitulo {
+  font-weight: 600;
+  color: var(--endy-laranja-700);
+}
+
+.alertaDetalhe {
+  color: var(--color-text-soft);
+}
+
+.graficos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-3);
+}
+
+.cartao {
+  padding: var(--space-4);
+  border-radius: 14px;
+  background: var(--color-surface);
+  font-size: 0.8125rem;
+}
+
+.cartaoTitulo {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.barras {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.barraRotulo {
+  flex: none;
+  width: 84px;
+}
+
+.barraValor {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--color-primary);
+}
+
+.presenca {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.presenca svg {
+  flex: none;
+}
+
+.presencaTexto {
+  display: flex;
+  flex-direction: column;
+}
+
+.presencaDetalhe {
+  color: var(--color-text-muted);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Responsivo ---- */
+
+/* Sem espaço para os cards saírem do mock: ficam encostados na borda. */
+@media (max-width: 1140px) {
+  .cardChamada {
+    left: -8px;
+  }
+
+  .cardAviso {
+    right: -8px;
+  }
+}
+
+/* Em telas menores os cards cobririam os dados do mock: escondidos. */
+@media (max-width: 1100px) {
+  .cardChamada,
+  .cardAviso {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .palco {
+    margin-top: 10px;
+  }
+
+  .painel {
+    border-radius: 16px 16px 0 0;
+  }
+
+  .lateral {
+    display: none;
+  }
+
+  .principal {
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+
+  .saudacao {
+    font-size: var(--text-lg);
+  }
+
+  .avatar {
+    width: 32px;
+    height: 32px;
+    font-size: var(--text-xs);
+  }
+
+  .numeros {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .numero {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .numeroIcone {
+    width: 30px;
+    height: 30px;
+  }
+
+  .numeroValor {
+    font-size: 1.375rem;
+  }
+
+  .graficos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

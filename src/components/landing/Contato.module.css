@@ -1,0 +1,58 @@
+.secao {
+  padding: 0 24px 96px;
+}
+
+.cartao {
+  position: relative;
+  overflow: hidden;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  align-items: center;
+  gap: 40px;
+  padding: 56px 48px;
+  border-radius: 28px;
+  background: var(--color-text);
+  color: var(--endy-branco);
+}
+
+.anel {
+  position: absolute;
+  right: -70px;
+  bottom: -70px;
+}
+
+.convite {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.titulo {
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.texto {
+  color: var(--endy-roxo-200);
+}
+
+@media (max-width: 720px) {
+  .secao {
+    padding: 0 16px 64px;
+  }
+
+  .cartao {
+    gap: var(--space-6);
+    padding: 40px 24px;
+    border-radius: var(--radius-xl);
+  }
+
+  .convite svg {
+    width: 112px;
+    height: auto;
+  }
+}

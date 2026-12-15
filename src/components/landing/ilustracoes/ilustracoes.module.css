@@ -1,0 +1,31 @@
+/* Cores das ilustrações da landing, sempre a partir dos tokens.
+   Ficam em classes porque o atributo fill="var(--x)" não é confiável
+   em todos os navegadores. */
+
+.fBranco { fill: var(--endy-branco); }
+.fTexto { fill: var(--endy-roxo-900); }
+.fRoxo50 { fill: var(--endy-roxo-50); }
+.fRoxo100 { fill: var(--endy-roxo-100); }
+.fRoxo500 { fill: var(--endy-roxo-500); }
+.fLaranja100 { fill: var(--endy-laranja-100); }
+.fLaranja500 { fill: var(--endy-laranja-500); }
+.fTurquesa100 { fill: var(--endy-turquesa-100); }
+.fTurquesa200 { fill: var(--endy-turquesa-200); }
+.fTurquesa500 { fill: var(--endy-turquesa-500); }
+
+.sTexto { stroke: var(--endy-roxo-900); }
+.sRoxo100 { stroke: var(--endy-roxo-100); }
+.sRoxo200 { stroke: var(--endy-roxo-200); }
+.sRoxo450 { stroke: var(--endy-roxo-450); }
+.sRoxo500 { stroke: var(--endy-roxo-500); }
+.sRoxo800 { stroke: var(--endy-roxo-800); }
+.sLaranja500 { stroke: var(--endy-laranja-500); }
+.sTurquesa500 { stroke: var(--endy-turquesa-500); }
+.sTurquesa700 { stroke: var(--endy-turquesa-700); }
+.sBege { stroke: var(--endy-bege-500); }
+
+.textoGrafico {
+  fill: var(--endy-roxo-900);
+  font-family: var(--font-display);
+  font-weight: 600;
+}

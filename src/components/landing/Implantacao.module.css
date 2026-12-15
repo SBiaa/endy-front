@@ -1,0 +1,150 @@
+.secao {
+  padding: 96px 24px;
+}
+
+.conteudo {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.titulo {
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.trilha {
+  position: relative;
+}
+
+.linha {
+  position: absolute;
+  left: 6%;
+  top: 34px;
+  width: 88%;
+  height: 20px;
+}
+
+.etapas {
+  position: relative;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-5);
+}
+
+.etapa {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.selo {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-xl);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.seloDestaque {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.numero {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.seloDestaque .numero {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.textos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.etapaTitulo {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.etapaTexto {
+  font-size: 0.9375rem;
+  color: var(--color-text-soft);
+}
+
+/* A linha só faz sentido com as 4 etapas lado a lado. */
+@media (max-width: 1000px) {
+  .linha {
+    display: none;
+  }
+}
+
+/* No celular cada etapa vira uma linha: selo à esquerda, texto à direita. */
+@media (max-width: 560px) {
+  .secao {
+    padding: 64px 16px;
+  }
+
+  .conteudo {
+    gap: var(--space-6);
+  }
+
+  .etapas {
+    gap: 28px;
+  }
+
+  .etapa {
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .selo {
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+  }
+
+  .selo svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .numero {
+    width: 26px;
+    height: 26px;
+    font-size: var(--text-xs);
+  }
+
+  .textos {
+    gap: 2px;
+  }
+}
